@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday — Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">Sun<span>day</span> <span class="badge badge-danger" style="font-size:.65rem; margin-left:.25rem">Admin</span></a>
+    <div class="nav-actions">
+      <span id="admin-email" style="font-size:.9rem; color:var(--muted)"></span>
+      <a href="dashboard.html" class="btn btn-outline btn-sm">User View</a>
+      <button onclick="Auth.logout()" class="btn btn-danger btn-sm">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="admin.html" class="active">📊 Dashboard</a>
+      <a href="#">📦 Orders</a>
+      <a href="#">📅 Bookings</a>
+      <a href="#">👥 Customers</a>
+
+      <div class="nav-section">Catalog</div>
+      <a href="#">🛍️ Products</a>
+      <a href="#">🏷️ Categories</a>
+      <a href="#">💰 Pricing</a>
+
+      <div class="nav-section">Content</div>
+      <a href="#">📝 Pages</a>
+      <a href="#">🖼️ Media</a>
+      <a href="#">✉️ Email Templates</a>
+
+      <div class="nav-section">System</div>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🔐 Permissions</a>
+      <a href="#">📋 Audit Log</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:1rem">
+      <div>
+        <h1 style="font-size:1.5rem; font-weight:800">Admin Dashboard</h1>
+        <div class="text-muted" style="font-size:.9rem">Sunday — Control Panel</div>
+      </div>
+      <div class="flex gap-1">
+        <button class="btn btn-outline btn-sm" onclick="Toast.show('Report exported!','success')">Export Report</button>
+        <a href="products.html" class="btn btn-primary btn-sm">+ Add Product</a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-value">$24,830</div>
+        <div class="stat-label">Monthly Revenue</div>
+        <div class="stat-change up">↑ 18% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">342</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-change up">↑ 34 this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1,204</div>
+        <div class="stat-label">Customers</div>
+        <div class="stat-change up">↑ 12 new today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">97%</div>
+        <div class="stat-label">Fulfillment Rate</div>
+        <div class="stat-change up">↑ 2% improvement</div>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="card mb-2">
+      <div class="card-header flex items-center justify-between">
+        <div class="card-title">Recent Orders</div>
+        <div class="flex gap-1">
+          <input type="text" class="form-control" placeholder="Search orders…" style="width:200px; padding:.4rem .75rem; font-size:.85rem" />
+          <select class="form-control" style="width:auto; padding:.4rem .75rem; font-size:.85rem">
+            <option>All Statuses</option>
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1055</td>
+              <td>Alice Johnson</td>
+              <td>Jun 22, 2026</td>
+              <td>3</td>
+              <td>$219.97</td>
+              <td><span class="badge badge-primary">Processing</span></td>
+              <td><button class="btn btn-sm btn-outline" onclick="Toast.show('Order viewed','info')">View</button></td>
+            </tr>
+            <tr>
+              <td>#1054</td>
+              <td>Bob Williams</td>
+              <td>Jun 22, 2026</td>
+              <td>1</td>
+              <td>$149.99</td>
+              <td><span class="badge" style="background:#fef9c3;color:#854d0e">Pending</span></td>
+              <td><button class="btn btn-sm btn-outline" onclick="Toast.show('Order viewed','info')">View</button></td>
+            </tr>
+            <tr>
+              <td>#1053</td>
+              <td>Carol Davis</td>
+              <td>Jun 21, 2026</td>
+              <td>2</td>
+              <td>$109.98</td>
+              <td><span class="badge badge-primary">Shipped</span></td>
+              <td><button class="btn btn-sm btn-outline" onclick="Toast.show('Order viewed','info')">View</button></td>
+            </tr>
+            <tr>
+              <td>#1052</td>
+              <td>Dan Martinez</td>
+              <td>Jun 21, 2026</td>
+              <td>1</td>
+              <td>$79.99</td>
+              <td><span class="badge badge-success">Delivered</span></td>
+              <td><button class="btn btn-sm btn-outline" onclick="Toast.show('Order viewed','info')">View</button></td>
+            </tr>
+            <tr>
+              <td>#1051</td>
+              <td>Eva Thompson</td>
+              <td>Jun 20, 2026</td>
+              <td>4</td>
+              <td>$349.96</td>
+              <td><span class="badge badge-success">Delivered</span></td>
+              <td><button class="btn btn-sm btn-outline" onclick="Toast.show('Order viewed','info')">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- TOP PRODUCTS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Top Products</div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Sold</th><th>Revenue</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Noise-Cancelling Earbuds</td><td>87</td><td>$10,439</td></tr>
+              <tr><td>Smart Watch</td><td>54</td><td>$8,100</td></tr>
+              <tr><td>Mechanical Keyboard</td><td>62</td><td>$5,580</td></tr>
+              <tr><td>Wireless Headphones</td><td>48</td><td>$3,840</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RECENT CUSTOMERS -->
+      <div class="card">
+        <div class="card-header flex items-center justify-between">
+          <div class="card-title">New Customers</div>
+          <a href="#" class="btn btn-sm btn-outline">All Customers</a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:.75rem">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1">
+              <div style="width:36px;height:36px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary)">A</div>
+              <div><div class="fw-bold" style="font-size:.9rem">Alice Johnson</div><div class="text-muted" style="font-size:.8rem">alice@example.com</div></div>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1">
+              <div style="width:36px;height:36px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#15803d">B</div>
+              <div><div class="fw-bold" style="font-size:.9rem">Bob Williams</div><div class="text-muted" style="font-size:.8rem">bob@example.com</div></div>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1">
+              <div style="width:36px;height:36px;border-radius:50%;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#92400e">C</div>
+              <div><div class="fw-bold" style="font-size:.9rem">Carol Davis</div><div class="text-muted" style="font-size:.8rem">carol@example.com</div></div>
+            </div>
+            <span class="badge badge-primary">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = Auth.user;
+    if (!user) { window.location.href = 'login.html'; return; }
+    if (user.role !== 'admin') { Toast.show('Admin access required','error'); setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200); return; }
+    document.getElementById('admin-email').textContent = user.email;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday — Products</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">Sun<span>day</span></a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="btn btn-outline btn-sm">🛒 Cart <span class="cart-count" style="display:none">0</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm" data-auth-show="logged-out">Login</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" data-auth-show="logged-in">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<section style="background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%); padding:4rem 0; text-align:center">
+  <div class="container">
+    <h1 style="font-size:2.5rem; font-weight:800; margin:.5rem 0">Shop Our Products</h1>
+    <p class="text-muted" style="max-width:520px; margin:0 auto">High-quality products at fair prices. Free shipping on orders over $50.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- FILTERS -->
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:1rem">
+      <div class="pill-tabs">
+        <div class="pill-tab active" data-target="all">All</div>
+        <div class="pill-tab" data-target="audio">Audio</div>
+        <div class="pill-tab" data-target="wearables">Wearables</div>
+        <div class="pill-tab" data-target="accessories">Accessories</div>
+      </div>
+      <select class="form-control" style="width:auto; min-width:160px" id="sort-select">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest</option>
+      </select>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="grid-4" id="products-grid">
+
+      <div class="product-card" data-product="all audio" data-product-id="p1" data-name="Wireless Headphones" data-price="79.99">
+        <div class="product-img">🎧</div>
+        <div class="product-info">
+          <span class="badge badge-primary" style="margin-bottom:.4rem">Sale</span>
+          <div class="product-name">Wireless Headphones</div>
+          <div><span class="product-price">$79.99</span> <span class="product-old-price">$99.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★★ (128)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all audio" data-product-id="p2" data-name="Bluetooth Speaker" data-price="49.99">
+        <div class="product-img">🔊</div>
+        <div class="product-info">
+          <div class="product-name">Bluetooth Speaker</div>
+          <div><span class="product-price">$49.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★☆ (74)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all wearables" data-product-id="p3" data-name="Smart Watch" data-price="149.99">
+        <div class="product-img">⌚</div>
+        <div class="product-info">
+          <div class="product-name">Smart Watch</div>
+          <div><span class="product-price">$149.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★★ (203)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all wearables" data-product-id="p4" data-name="Fitness Tracker" data-price="59.99">
+        <div class="product-img">💪</div>
+        <div class="product-info">
+          <div class="product-name">Fitness Tracker</div>
+          <div><span class="product-price">$59.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★☆ (91)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all accessories" data-product-id="p5" data-name="Laptop Stand" data-price="39.99">
+        <div class="product-img">💻</div>
+        <div class="product-info">
+          <div class="product-name">Laptop Stand</div>
+          <div><span class="product-price">$39.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★☆ (56)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all accessories" data-product-id="p6" data-name="Mechanical Keyboard" data-price="89.99">
+        <div class="product-img">⌨️</div>
+        <div class="product-info">
+          <span class="badge badge-primary" style="margin-bottom:.4rem">Sale</span>
+          <div class="product-name">Mechanical Keyboard</div>
+          <div><span class="product-price">$89.99</span> <span class="product-old-price">$120.00</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★★ (187)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all accessories" data-product-id="p7" data-name="USB-C Hub" data-price="29.99">
+        <div class="product-img">🔌</div>
+        <div class="product-info">
+          <div class="product-name">USB-C Hub</div>
+          <div><span class="product-price">$29.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★☆☆ (42)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-product="all audio" data-product-id="p8" data-name="Noise-Cancelling Earbuds" data-price="119.99">
+        <div class="product-img">🎵</div>
+        <div class="product-info">
+          <div class="product-name">Noise-Cancelling Earbuds</div>
+          <div><span class="product-price">$119.99</span></div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem">★★★★★ (312)</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-primary btn-sm w-full" data-add-to-cart>Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">Sun<span>day</span></div><p style="font-size:.9rem; color:#9ca3af; max-width:240px">Modern boilerplate for businesses and creatives.</p></div>
+      <div class="footer-links"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="products.html">Products</a></div>
+      <div class="footer-links"><h4>Account</h4><a href="login.html">Login</a><a href="dashboard.html">Dashboard</a><a href="admin.html">Admin</a><a href="cart.html">Cart</a></div>
+      <div class="footer-links"><h4>Support</h4><a href="contact.html">Contact</a><a href="booking.html">Booking</a></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Sunday. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+  // Category filter
+  document.querySelectorAll('.pill-tab').forEach(tab => {
+    tab.addEventListener('tab:change', (e) => {
+      const cat = e.detail.tab.dataset.target;
+      document.querySelectorAll('#products-grid .product-card').forEach(card => {
+        const cats = card.dataset.product || '';
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

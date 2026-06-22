@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">Sun<span>day</span></a>
+    <div class="nav-actions">
+      <span id="welcome-msg" style="font-size:.9rem; color:var(--muted)"></span>
+      <a href="cart.html" class="btn btn-outline btn-sm">🛒 Cart <span class="cart-count" style="display:none">0</span></a>
+      <button onclick="Auth.logout()" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <a href="dashboard.html" class="active">📊 Dashboard</a>
+      <a href="#">📦 My Orders</a>
+      <a href="#">📅 My Bookings</a>
+      <a href="#">💳 Billing</a>
+
+      <div class="nav-section">Account</div>
+      <a href="#">👤 Profile</a>
+      <a href="#">🔔 Notifications</a>
+      <a href="#">🔒 Security</a>
+
+      <div class="nav-section">Help</div>
+      <a href="contact.html">📨 Support</a>
+      <a href="#" onclick="Auth.logout()">🚪 Sign Out</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:1rem">
+      <div>
+        <h1 style="font-size:1.5rem; font-weight:800">Welcome back, <span id="user-name">User</span> 👋</h1>
+        <div class="text-muted" style="font-size:.9rem">Here's what's happening with your account.</div>
+      </div>
+      <a href="products.html" class="btn btn-primary">+ Shop Now</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-value">7</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-change up">↑ 2 this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Bookings</div>
+        <div class="stat-change up">↑ 1 upcoming</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">$642</div>
+        <div class="stat-label">Total Spent</div>
+        <div class="stat-change down">↓ vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="cart-stat">0</div>
+        <div class="stat-label">Items in Cart</div>
+        <div class="stat-change"><a href="cart.html">View Cart →</a></div>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="card mb-2">
+      <div class="card-header flex items-center justify-between">
+        <div class="card-title">Recent Orders</div>
+        <a href="#" class="btn btn-sm btn-outline">View All</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1042</td>
+              <td>Jun 18, 2026</td>
+              <td>Wireless Headphones × 1</td>
+              <td>$79.99</td>
+              <td><span class="badge badge-success">Delivered</span></td>
+              <td><a href="#" class="btn btn-sm btn-outline">Details</a></td>
+            </tr>
+            <tr>
+              <td>#1039</td>
+              <td>Jun 10, 2026</td>
+              <td>Laptop Stand, USB-C Hub</td>
+              <td>$69.98</td>
+              <td><span class="badge badge-primary">Shipped</span></td>
+              <td><a href="#" class="btn btn-sm btn-outline">Details</a></td>
+            </tr>
+            <tr>
+              <td>#1031</td>
+              <td>May 29, 2026</td>
+              <td>Mechanical Keyboard × 1</td>
+              <td>$89.99</td>
+              <td><span class="badge badge-success">Delivered</span></td>
+              <td><a href="#" class="btn btn-sm btn-outline">Details</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UPCOMING BOOKINGS -->
+    <div class="card">
+      <div class="card-header flex items-center justify-between">
+        <div class="card-title">Upcoming Bookings</div>
+        <a href="booking.html" class="btn btn-sm btn-primary">+ New Booking</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web Design Consultation</td>
+              <td>Jun 25, 2026</td>
+              <td>10:30 AM</td>
+              <td><span class="badge badge-primary">Confirmed</span></td>
+              <td><button class="btn btn-sm btn-danger" onclick="Toast.show('Booking cancelled','info')">Cancel</button></td>
+            </tr>
+            <tr>
+              <td>SEO Audit</td>
+              <td>Jul 3, 2026</td>
+              <td>2:00 PM</td>
+              <td><span class="badge badge-primary">Confirmed</span></td>
+              <td><button class="btn btn-sm btn-danger" onclick="Toast.show('Booking cancelled','info')">Cancel</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = Auth.user;
+    if (!user) { window.location.href = 'login.html'; return; }
+    document.getElementById('user-name').textContent = user.name || user.email;
+    document.getElementById('welcome-msg').textContent = user.email;
+    document.getElementById('cart-stat').textContent = Cart.count;
+  });
+</script>
+</body>
+</html>

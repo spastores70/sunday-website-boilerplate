@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunday — Contact</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">Sun<span>day</span></a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="btn btn-outline btn-sm">🛒 Cart <span class="cart-count" style="display:none">0</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm" data-auth-show="logged-out">Login</a>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" data-auth-show="logged-in">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<section style="background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%); padding:4rem 0; text-align:center">
+  <div class="container">
+    <span class="badge badge-primary mb-1">Get in Touch</span>
+    <h1 style="font-size:2.5rem; font-weight:800; margin:.5rem 0">Contact Us</h1>
+    <p class="text-muted" style="max-width:480px; margin:0 auto">Have a question or ready to start a project? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- INFO -->
+      <div>
+        <h3>Let's talk</h3>
+        <p class="text-muted" style="margin-bottom:1.5rem; font-size:.95rem">Fill out the form and our team will get back to you within 1 business day.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="fw-bold">Office</div>
+            <div class="text-muted" style="font-size:.9rem">123 Sunday Street, Suite 400<br/>New York, NY 10001</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="fw-bold">Phone</div>
+            <div class="text-muted" style="font-size:.9rem">+1 (555) 000-1234</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="fw-bold">Email</div>
+            <div class="text-muted" style="font-size:.9rem">hello@sundaysite.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="fw-bold">Hours</div>
+            <div class="text-muted" style="font-size:.9rem">Mon – Fri: 9 AM – 5 PM<br/>Sat: 10 AM – 2 PM</div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="fw-bold mb-1">Follow Us</div>
+        <div class="flex gap-1" style="flex-wrap:wrap">
+          <a href="#" class="btn btn-outline btn-sm">𝕏 Twitter</a>
+          <a href="#" class="btn btn-outline btn-sm">in LinkedIn</a>
+          <a href="#" class="btn btn-outline btn-sm">📸 Instagram</a>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="card">
+        <form data-validate-form data-on-submit="handleContact">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="first_name" class="form-control" data-validate="required" placeholder="Jane" />
+              <div class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="last_name" class="form-control" data-validate="required" placeholder="Smith" />
+              <div class="form-error"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" class="form-control" data-validate="required,email" placeholder="jane@example.com" />
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label>Phone (optional)</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+1 555 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select name="subject" class="form-control" data-validate="required">
+              <option value="">— Select a topic —</option>
+              <option>General Inquiry</option>
+              <option>Project Quote</option>
+              <option>Technical Support</option>
+              <option>Billing</option>
+              <option>Partnership</option>
+            </select>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" class="form-control" rows="5" data-validate="required" placeholder="Tell us about your project or question…"></textarea>
+            <div class="form-error"></div>
+          </div>
+          <label style="display:flex; align-items:flex-start; gap:.5rem; font-size:.85rem; margin-bottom:1rem; cursor:pointer">
+            <input type="checkbox" name="newsletter" style="margin-top:.2rem" />
+            Subscribe to our newsletter for tips and updates.
+          </label>
+          <button type="submit" class="btn btn-primary w-full btn-lg" style="justify-content:center">Send Message ✉️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<div style="background:#e5e7eb; height:300px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:1.1rem; font-weight:600">
+  📍 Map Embed Placeholder — Replace with Google Maps iframe
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">Sun<span>day</span></div><p style="font-size:.9rem; color:#9ca3af; max-width:240px">Modern boilerplate for businesses and creatives.</p></div>
+      <div class="footer-links"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="products.html">Products</a></div>
+      <div class="footer-links"><h4>Account</h4><a href="login.html">Login</a><a href="dashboard.html">Dashboard</a><a href="admin.html">Admin</a><a href="cart.html">Cart</a></div>
+      <div class="footer-links"><h4>Support</h4><a href="contact.html">Contact</a><a href="booking.html">Booking</a></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Sunday. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="script.js"></script>
+</body>
+</html>
